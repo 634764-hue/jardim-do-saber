@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jardim do Saber</title>
+<style>
+:root{--h:330;--c1:#ffd6e8;--c2:#d6e4ff;--c3:#e0ffd6;--card:rgba(255,255,255,.82);--tx:#3b2a45;--ac:#e0457b;--ac2:#7b5cd6;--ok:#2e9e5b;--no:#d9365b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--c1:#3a1f3f;--c2:#1f2a4a;--c3:#1f3a33;--card:rgba(30,22,40,.82);--tx:#f6e9f7;--ac:#ff7aa8;--ac2:#a99bff}}
+:root[data-theme="dark"]{color-scheme:dark;--c1:#3a1f3f;--c2:#1f2a4a;--c3:#1f3a33;--card:rgba(30,22,40,.82);--tx:#f6e9f7;--ac:#ff7aa8;--ac2:#a99bff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;color:var(--tx);background:var(--c1);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(135deg,#ff9ec9,#ffc48a,#fff09a,#9defb0,#8fe0ff,#b9a5ff,#ff9ec9);background-size:500% 500%;animation:bg 16s ease infinite,hue 24s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@keyframes hued{from{filter:brightness(.4) hue-rotate(0deg)}to{filter:brightness(.4) hue-rotate(360deg)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{animation:bg 16s ease infinite,hued 24s linear infinite}}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.wrap{max-width:720px;margin:0 auto;padding:16px;position:relative;z-index:2}
+h1{text-align:center;margin:8px 0 4px;font-size:clamp(1.6rem,6vw,2.4rem)}
+.sub{text-align:center;margin:0 0 14px;opacity:.8}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none}
+nav button{flex:0 0 auto;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;background:var(--card);color:var(--tx);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12);transition:transform .2s;animation:float 3.5s ease-in-out infinite}
+nav button:nth-child(even){animation-delay:-1.7s}
+nav button:hover{transform:translateY(-3px) scale(1.05)}
+nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+@keyframes float{50%{transform:translateY(-4px)}}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.15);backdrop-filter:blur(6px);min-height:300px}
+.top{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+.bar{height:8px;background:rgba(128,128,128,.25);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.q{font-size:1.25rem;font-weight:800;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border:2px solid transparent;border-radius:14px;font:inherit;background:rgba(128,128,128,.14);color:var(--tx);cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){transform:translateX(4px);border-color:var(--ac2)}
+.opt.ok{background:var(--ok);color:#fff}.opt.no{background:var(--no);color:#fff}
+.fact{margin-top:14px;padding:12px;border-radius:14px;background:rgba(255,200,120,.3);font-size:.95rem}
+.btn{border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));cursor:pointer;margin:12px 8px 0 0;transition:transform .2s;animation:float 3s ease-in-out infinite}
+.btn:hover{transform:scale(1.07)}
+.big{font-size:3rem;text-align:center}
+.center{text-align:center}
+.flower{position:relative;width:min(86vw,320px);aspect-ratio:1;margin:14px auto}
+.pet{position:absolute;inset:0;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.petal{position:absolute;left:50%;top:50%;width:30%;height:46%;border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 25%,#fff,#ff8fbf);box-shadow:0 3px 8px rgba(0,0,0,.18);transform-origin:0 0;transform:rotate(var(--a)) translate(-50%,-100%)}
+.petal:nth-child(even){filter:hue-rotate(40deg)}
+.fc{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3a0,#ffb300);box-shadow:0 0 0 5px rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.fc input{width:86%;margin:0;padding:6px;border:0;background:transparent;box-shadow:none;border-radius:8px;color:#5a3b00;font-weight:800;font-size:.95rem;text-align:center}
+.fc input::placeholder{color:currentColor;opacity:.6}
+.fc.ball{width:74%;background:radial-gradient(circle at 50% 50%,#222 0 13%,transparent 14%),radial-gradient(circle at 18% 28%,#222 0 8%,transparent 9%),radial-gradient(circle at 82% 28%,#222 0 8%,transparent 9%),radial-gradient(circle at 24% 82%,#222 0 8%,transparent 9%),radial-gradient(circle at 76% 82%,#222 0 8%,transparent 9%),radial-gradient(circle at 35% 30%,#fff,#d5d5d5);animation:bnc 1.2s ease-in-out infinite}
+.fc.ball input{background:rgba(255,255,255,.93);color:#222;width:80%;border-radius:999px}
+@keyframes bnc{50%{transform:translate(-50%,-56%)}}
+.bz{font-size:2rem;padding:10px 20px;animation:float 2.5s ease-in-out infinite}
+.bz:disabled{opacity:.55;cursor:default;animation:none}
+.duo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pl{flex:1 1 250px;max-width:340px}
+.duo .flower{width:min(70vw,250px)}
+.pl .chip{padding:5px 9px;font-size:.82rem}
+.mg{display:grid;gap:6px;max-width:340px;margin:10px auto}
+.mem,.cell{aspect-ratio:1;border:0;border-radius:12px;font:inherit;font-weight:800;background:rgba(128,128,128,.22);color:var(--tx);cursor:pointer;padding:0}
+.mem{font-size:1.8rem}.mem.up{background:var(--card)}
+.cell.f{background:var(--ok);color:#fff}.cell.s{background:var(--ac2);color:#fff}
+.meme{max-width:320px;margin:12px auto;border-radius:16px;padding:10px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:wob .6s ease-out}
+.meme .mt,.meme .mb{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;color:#fff;font-size:1.2rem;letter-spacing:1px;line-height:1.1;padding:4px 2px;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000}
+.meme .me{font-size:4.5rem;margin:4px 0}
+@keyframes wob{0%{transform:scale(.5) rotate(-8deg);opacity:0}60%{transform:scale(1.06) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.fm{max-width:340px;margin:12px auto;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:wob .6s ease-out;background:#fff;color:#222}
+.fr{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:800;text-align:left}
+.fr .em{font-size:2.3rem;flex:0 0 auto}
+.mtag{font-size:.72rem;text-align:center;padding:5px;background:#222;color:#eee}
+.turn{text-align:center;font-weight:800;font-size:1.1rem;margin:0 0 8px;color:var(--ac)}
+.tm{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:12px}
+.tb{flex:1;height:14px;border-radius:9px;background:rgba(128,128,128,.25);overflow:hidden}
+.tb i{display:block;height:100%;width:100%;border-radius:9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 4px}
+.chip{border:0;border-radius:999px;padding:6px 11px;font:inherit;font-size:.85rem;background:rgba(128,128,128,.22);color:var(--tx);cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+#mu{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:70;width:46px;height:46px;border-radius:50%;border:0;font-size:1.4rem;background:var(--card);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:float 3s ease-in-out infinite}
+input{font:inherit;font-size:1.1rem;padding:12px 16px;border-radius:999px;border:2px solid var(--ac2);background:rgba(255,255,255,.9);color:#3b2a45;width:min(100%,320px);text-align:center;outline:0;margin:6px 0}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid rgba(128,128,128,.25)}
+.fl{position:fixed;pointer-events:none;z-index:1;will-change:transform,opacity}
+.amb{animation:rise linear forwards}
+@keyframes rise{from{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.8}to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.pop{z-index:50;animation:pop .9s ease-out forwards}
+@keyframes pop{from{transform:translate(0,0) scale(.3);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(var(--r));opacity:0}}
+.bloom{position:fixed;left:50%;top:40%;font-size:6rem;z-index:60;pointer-events:none;animation:bloom 1.1s ease-out forwards}
+@keyframes bloom{0%{transform:translate(-50%,-50%) scale(0) rotate(-90deg);opacity:0}50%{transform:translate(-50%,-50%) scale(1.3) rotate(0);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+.beat{animation:beat 1.1s ease-out forwards}
+@keyframes beat{0%,40%,80%{transform:translate(-50%,-50%) scale(1);opacity:1}20%,60%{transform:translate(-50%,-50%) scale(1.4);opacity:1}100%{transform:translate(-50%,-50%) scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){body,nav button,.btn{animation:none}}
+</style>
+</head>
+<body>
+<button id="mu" aria-label="Ligar ou desligar a música">🔊</button>
+<div class="wrap">
+  <h1>🌺 Jardim do Saber 🌺</h1>
+  <p class="sub">O quiz onde o seu conhecimento floresce! Escolha um assunto e toque na tela para brotar florzinhas ✨</p>
+  <nav id="nav"></nav>
+  <div class="card" id="card"></div>
+</div>
+<script>
+const DATA={
+"⚽ Esportes":[
+["Quantos jogadores um time de futebol tem em campo?",["11","10","12","9"],0,"Cada time tem 11 jogadores, incluindo o goleiro."],
+["Em qual país foram as Olimpíadas de 2016?",["Brasil","China","Inglaterra","Japão"],0,"O Rio de Janeiro foi a primeira cidade sul-americana a sediar os Jogos."],
+["Quantos pontos vale uma cesta de longe no basquete?",["3","2","4","1"],0,"A linha de três pontos foi adotada pela NBA em 1979."],
+["Qual esporte usa uma peteca com penas?",["Badminton","Tênis","Squash","Vôlei"],0,"A peteca do badminton pode chegar a mais de 400 km/h num smash!"]],
+"📚 Matérias":[
+["Qual é a raiz quadrada de 144?",["12","14","11","13"],0,"12 × 12 = 144."],
+["Qual planeta é o mais próximo do Sol?",["Mercúrio","Vênus","Marte","Terra"],0,"Mercúrio dá uma volta no Sol em apenas 88 dias."],
+["Em que ano os portugueses chegaram ao Brasil?",["1500","1492","1822","1600"],0,"A chegada de Pedro Álvares Cabral aconteceu em 22 de abril de 1500."],
+["Qual é a fórmula química da água?",["H₂O","CO₂","O₂","NaCl"],0,"Duas partes de hidrogênio para uma de oxigênio."]],
+"📖 Livros":[
+["Quem escreveu “Dom Casmurro”?",["Machado de Assis","José de Alencar","Clarice Lispector","Graciliano Ramos"],0,"Machado de Assis fundou a Academia Brasileira de Letras."],
+["Quem escreveu a série “Harry Potter”?",["J.K. Rowling","Suzanne Collins","Rick Riordan","Stephenie Meyer"],0,"O primeiro livro foi recusado por vários editores."],
+["Quem escreveu “O Pequeno Príncipe”?",["Antoine de Saint-Exupéry","Victor Hugo","Julio Verne","Lewis Carroll"],0,"O autor também era piloto de avião."],
+["Quem criou o “Sítio do Picapau Amarelo”?",["Monteiro Lobato","Ziraldo","Maurício de Sousa","Ruth Rocha"],0,"Emília, Narizinho e Visconde de Sabugosa nasceram nas páginas de Lobato."]],
+"🎵 Música":[
+["Quantas cordas tem um violão tradicional?",["6","4","5","8"],0,"As cordas, da mais grave à mais aguda, são Mi, Lá, Ré, Sol, Si, Mi."],
+["Quem compôs a Nona Sinfonia, com o “Hino à Alegria”?",["Beethoven","Mozart","Bach","Chopin"],0,"Beethoven já estava completamente surdo quando a compôs."],
+["Quem compôs “Garota de Ipanema” com Vinicius de Moraes?",["Tom Jobim","Chico Buarque","Caetano Veloso","Gilberto Gil"],0,"É uma das músicas mais gravadas da história."],
+["Quantas notas musicais existem na escala básica?",["7","5","8","12"],0,"Dó, Ré, Mi, Fá, Sol, Lá, Si."]],
+"🌍 Cultura Geral":[
+["Qual é o maior oceano do mundo?",["Pacífico","Atlântico","Índico","Ártico"],0,"O Pacífico cobre cerca de um terço da superfície da Terra."],
+["Qual é a capital da Austrália?",["Camberra","Sydney","Melbourne","Perth"],0,"Muita gente erra e responde Sydney!"],
+["Em qual continente fica o Egito?",["África","Ásia","Europa","Oceania"],0,"O Egito também tem uma pequena parte na Ásia, a Península do Sinai."],
+["Qual é o animal terrestre mais rápido?",["Guepardo","Leão","Cavalo","Avestruz"],0,"O guepardo chega a quase 110 km/h em curtas distâncias."]]
+};
+DATA["⚽ Esportes"].push(
+["Quantas vezes o Brasil foi campeão mundial de futebol masculino?",["5","4","6","3"],0,"O Brasil é o único pentacampeão: 1958, 1962, 1970, 1994 e 2002."],
+["Em qual esporte se usa um taco e uma bola pequena para acertar um buraco?",["Golfe","Críquete","Beisebol","Hóquei"],0,"Um campo de golfe tem normalmente 18 buracos."],
+["Quantos jogadores tem um time de vôlei em quadra?",["6","5","7","8"],0,"Os jogadores fazem rodízio de posição a cada ponto de saque conquistado."],
+["Quantos anéis tem a bandeira olímpica?",["5","4","6","7"],0,"Eles representam os cinco continentes unidos."]);
+DATA["📚 Matérias"].push(
+["Quem pintou a Mona Lisa?",["Leonardo da Vinci","Michelangelo","Van Gogh","Picasso"],0,"O quadro está exposto no Museu do Louvre, em Paris."],
+["Qual é o resultado de 7 × 8?",["56","54","48","63"],0,"Dica: 5, 6, 7, 8 → 56 = 7 × 8."],
+["Qual gás as plantas absorvem na fotossíntese?",["Gás carbônico","Oxigênio","Nitrogênio","Hélio"],0,"Elas liberam oxigênio como resultado do processo."],
+["Qual é o maior rio do Brasil em extensão?",["Amazonas","São Francisco","Paraná","Tocantins"],0,"O Amazonas é também o rio de maior volume de água do mundo."]);
+DATA["📖 Livros"].push(
+["Quem escreveu “O Pequeno Príncipe” viveu em qual país?",["França","Itália","Espanha","Alemanha"],0,"Saint-Exupéry era francês e escreveu o livro em 1943."],
+["Quem escreveu “Romeu e Julieta”?",["William Shakespeare","Charles Dickens","Jane Austen","Homero"],0,"Shakespeare escreveu cerca de 37 peças de teatro."],
+["Qual autora escreveu “A Hora da Estrela”?",["Clarice Lispector","Cecília Meireles","Rachel de Queiroz","Lygia Fagundes Telles"],0,"Clarice nasceu na Ucrânia, mas cresceu no Brasil."],
+["Qual é o nome do hobbit protagonista de “O Hobbit”?",["Bilbo Bolseiro","Frodo","Samwise","Gandalf"],0,"O livro foi escrito por J.R.R. Tolkien em 1937."]);
+DATA["🎵 Música"].push(
+["Qual instrumento tem teclas brancas e pretas?",["Piano","Violino","Flauta","Bateria"],0,"Um piano tem 88 teclas."],
+["De qual país são os Beatles?",["Inglaterra","Estados Unidos","Irlanda","Austrália"],0,"A banda nasceu em Liverpool, nos anos 1960."],
+["Qual ritmo brasileiro é símbolo do Carnaval?",["Samba","Forró","Sertanejo","Funk"],0,"O samba é considerado Patrimônio Cultural do Brasil."],
+["Qual instrumento Paganini tocava?",["Violino","Trompete","Harpa","Violoncelo"],0,"Ele era tão habilidoso que diziam ter feito um pacto com o diabo."]);
+DATA["🌍 Cultura Geral"].push(
+["Quantos continentes existem (modelo mais usado no Brasil)?",["6","5","7","8"],0,"No Brasil se ensina: América, Europa, Ásia, África, Oceania e Antártida."],
+["Qual é a língua mais falada no mundo por número de falantes nativos?",["Mandarim","Inglês","Espanhol","Hindi"],0,"O inglês, porém, é o mais falado somando quem o aprende como segunda língua."],
+["Qual é o menor país do mundo?",["Vaticano","Mônaco","Malta","San Marino"],0,"O Vaticano tem menos de 1 km²."],
+["Qual é o metal líquido à temperatura ambiente?",["Mercúrio","Ferro","Alumínio","Cobre"],0,"Por isso ele já foi usado em termômetros antigos."]);
+Object.assign(DATA,{
+"🐾 Animais":[
+["Qual é o maior animal do planeta?",["Baleia-azul","Elefante","Tubarão-branco","Girafa"],0,"A baleia-azul pode ter mais de 25 metros e seu coração é do tamanho de um carro pequeno."],
+["Quantos corações tem um polvo?",["3","1","2","8"],0,"Dois bombeiam sangue às brânquias e um ao resto do corpo."],
+["Qual animal é conhecido como o “rei da selva”?",["Leão","Tigre","Urso","Gorila"],0,"Curiosamente, leões vivem em savanas e não em selvas."],
+["Qual ave não consegue voar e vive na Antártida?",["Pinguim","Avestruz","Tucano","Gaivota"],0,"Os pinguins são ótimos nadadores e usam as asas como nadadeiras."],
+["Qual mamífero é capaz de voar de verdade?",["Morcego","Esquilo-voador","Gambá","Pangolim"],0,"O esquilo-voador apenas plana; o morcego bate as asas."],
+["Quantas patas tem uma aranha?",["8","6","10","4"],0,"Insetos têm 6 patas; aranhas não são insetos."]],
+"🗺️ Geografia":[
+["Qual é a capital do Brasil?",["Brasília","Rio de Janeiro","São Paulo","Salvador"],0,"Brasília foi inaugurada em 1960."],
+["Qual é o maior país do mundo em área?",["Rússia","China","Canadá","Estados Unidos"],0,"A Rússia ocupa mais de 17 milhões de km²."],
+["Qual cordilheira fica na costa oeste da América do Sul?",["Andes","Alpes","Himalaia","Rochosas"],0,"Os Andes são a cordilheira continental mais longa do mundo."],
+["Qual é a montanha mais alta do mundo?",["Monte Everest","K2","Aconcágua","Kilimanjaro"],0,"O Everest tem cerca de 8.849 metros."],
+["Em qual estado brasileiro fica Joinville?",["Santa Catarina","Paraná","Rio Grande do Sul","São Paulo"],0,"Joinville é conhecida como a “Cidade das Flores” e a “Cidade dos Príncipes”."],
+["Qual é o deserto mais quente do mundo?",["Saara","Gobi","Atacama","Kalahari"],0,"O Saara é quase do tamanho dos Estados Unidos."]],
+"🎬 Filmes e Séries":[
+["Qual é o nome do boneco de madeira que ganha vida e cujo nariz cresce?",["Pinóquio","Geppetto","Peter Pan","Woody"],0,"O nariz cresce sempre que ele conta uma mentira."],
+["Qual filme tem a frase “Hakuna Matata”?",["O Rei Leão","Moana","Aladdin","Frozen"],0,"A expressão é suaíli e significa “sem problemas”."],
+["Qual animação tem um robô que limpa o lixo da Terra?",["WALL-E","Big Hero 6","Robôs","Procurando Nemo"],0,"WALL-E fala muito pouco ao longo do filme todo."],
+["Quem é o dono da pata de coelho no desenho “Pica-Pau”?",["Nenhum, é um pássaro","Pernalonga","Mickey","Tom"],0,"O Pica-Pau é um pássaro ruidoso famoso pela risada marcante."],
+["Em “Procurando Nemo”, qual é o nome da peixinha esquecida?",["Dory","Marlin","Bruce","Crush"],0,"Dory é uma peixe-cirurgião-patela."],
+["Qual é o nome do ogro verde de um famoso filme de animação?",["Shrek","Hulk","Grinch","Sully"],0,"O primeiro filme foi lançado em 2001."]],
+"💻 Tecnologia":[
+["O que significa a sigla “USB”?",["Universal Serial Bus","United Super Byte","Unique System Board","Ultra Speed Box"],0,"É o padrão de conexão usado em teclados, pen drives e carregadores."],
+["Qual empresa criou o sistema Android?",["Android Inc., depois comprada pelo Google","Apple","Microsoft","Samsung"],0,"O Google comprou a Android Inc. em 2005."],
+["Quantos bits tem um byte?",["8","4","16","10"],0,"Um byte guarda, por exemplo, uma letra do alfabeto."],
+["Qual é o nome do “cérebro” do computador?",["Processador (CPU)","Placa de vídeo","Fonte","Monitor"],0,"A CPU executa as instruções dos programas."],
+["Qual dessas é uma linguagem de programação?",["Python","Photoshop","Chrome","Excel"],0,"Python foi batizada em homenagem ao grupo de comédia Monty Python."],
+["Em que ano o primeiro iPhone foi lançado?",["2007","2003","2010","2000"],0,"Ele foi apresentado por Steve Jobs em janeiro de 2007."]]
+});
+Object.assign(DATA,{
+"🎸 Instrumentos":[
+["Qual instrumento de sopro é feito de metal e tem três pistões?",["Trompete","Flauta","Clarinete","Oboé"],0,"O trompete é um dos instrumentos mais agudos da família dos metais."],
+["Qual instrumento é o menor e mais agudo da família das cordas friccionadas?",["Violino","Violoncelo","Contrabaixo","Viola"],0,"O violino é tocado com um arco de crina de cavalo."],
+["Qual instrumento brasileiro tem um arco de madeira e uma cabacinha, usado na capoeira?",["Berimbau","Cavaquinho","Pandeiro","Zabumba"],0,"O berimbau comanda o ritmo da roda de capoeira."],
+["Qual instrumento é tocado com baquetas?",["Bateria","Sanfona","Harpa","Saxofone"],0,"Uma bateria completa tem bumbo, caixa, tons e pratos."],
+["De qual país é a tradicional gaita de fole?",["Escócia","Brasil","Egito","Japão"],0,"Ela é tocada em desfiles e cerimônias escocesas."],
+["Qual instrumento tem pedais, teclas e enormes tubos, e é comum em igrejas?",["Órgão","Acordeão","Ukulele","Tambor"],0,"Alguns órgãos têm milhares de tubos."]],
+"🦸 Personagens":[
+["Qual é a identidade secreta do Superman?",["Clark Kent","Bruce Wayne","Peter Parker","Tony Stark"],0,"Clark Kent trabalha como repórter no jornal Planeta Diário."],
+["Qual personagem é o cachorro atrapalhado amigo do Mickey?",["Pateta","Pluto","Scooby-Doo","Snoopy"],0,"O Pateta apareceu pela primeira vez em 1932."],
+["Qual personagem da Turma da Mônica troca o R pelo L?",["Cebolinha","Cascadão","Magali","Chicão"],0,"Ele vive tentando criar planos infalíveis para pegar o coelhinho da Mônica."],
+["Qual é o nome do irmão do Mario nos jogos?",["Luigi","Wario","Toad","Bowser"],0,"Luigi é o irmão mais alto e usa roupas verdes."],
+["Qual Pokémon é amarelo, pequeno e solta raios?",["Pikachu","Charmander","Bulbasaur","Squirtle"],0,"Pikachu é o mascote mais famoso da franquia."],
+["Qual personagem do Maurício de Sousa é uma menina dentuça que carrega um coelhinho de pelúcia?",["Mônica","Magali","Marina","Milena"],0,"O coelhinho se chama Sansão."]],
+"🌟 Famosos":[
+["Quem é conhecido como o “Rei do Pop”?",["Michael Jackson","Elvis Presley","Prince","Justin Bieber"],0,"O álbum Thriller (1982) é um dos mais vendidos da história."],
+["Quem é conhecido como o “Rei do Futebol”?",["Pelé","Maradona","Zico","Garrincha"],0,"Pelé é o único jogador tricampeão mundial."],
+["Qual cientista criou a Teoria da Relatividade?",["Albert Einstein","Isaac Newton","Galileu Galilei","Stephen Hawking"],0,"Sua fórmula mais famosa é E = mc²."],
+["Quem foi o primeiro ser humano a pisar na Lua?",["Neil Armstrong","Buzz Aldrin","Yuri Gagarin","John Glenn"],0,"Isso aconteceu em 20 de julho de 1969, na missão Apollo 11."],
+["Qual cientista ganhou dois Prêmios Nobel por estudar a radioatividade?",["Marie Curie","Ada Lovelace","Rosalind Franklin","Jane Goodall"],0,"Ela ganhou Nobel de Física e de Química."],
+["Quem é chamado de “Pai da Aviação” no Brasil?",["Santos Dumont","Dom Pedro II","Oscar Niemeyer","Villa-Lobos"],0,"Ele voou com o 14-Bis em Paris, em 1906."]],
+"🏅 Jogadores":[
+["Qual jogador argentino foi campeão da Copa do Mundo de 2022?",["Lionel Messi","Di María","Agüero","Batistuta"],0,"A final foi no Catar, contra a França, e terminou nos pênaltis."],
+["Qual jogador português é conhecido pelas iniciais CR7?",["Cristiano Ronaldo","Rui Costa","Figó","Bruno Fernandes"],0,"O número 7 é a sua camisa marca registrada."],
+["Qual jogadora brasileira foi eleita seis vezes a melhor do mundo?",["Marta","Formiga","Cristiane","Debinha"],0,"Marta é a maior artilheira da história das Copas do Mundo."],
+["Qual lenda do basquete usava a camisa 23 do Chicago Bulls?",["Michael Jordan","LeBron James","Kobe Bryant","Magic Johnson"],0,"Ele conquistou seis títulos da NBA com os Bulls."],
+["Qual tenista espanhol tem 14 títulos em Roland Garros?",["Rafael Nadal","Roger Federer","Novak Djokovic","Carlos Alcaraz"],0,"Roland Garros é jogado em quadras de saibro, em Paris."],
+["Qual jogador é o maior artilheiro da história da seleção brasileira masculina?",["Neymar","Pelé","Romário","Ronaldo"],0,"Neymar ultrapassou Pelé em 2023."]]
+});
+const FB=(f,ok,bad,fact)=>["Qual país tem esta bandeira?<span style=\"display:block;font-size:3.6rem;line-height:1.2;margin-top:6px\">"+f+"</span>",[ok,...bad],0,fact];
+const FR=(nome,ok,bad,fact)=>["Qual destas é a bandeira "+nome+"?",[ok,...bad],0,fact];
+Object.assign(DATA,{"🏳️ Bandeiras":[
+ FB("🇧🇷","Brasil",["Portugal","Colômbia","Bolívia"],"A bandeira do Brasil tem 27 estrelas: uma para cada estado e uma para o Distrito Federal."),
+ FB("🇯🇵","Japão",["Coreia do Sul","China","Tailândia"],"O círculo vermelho representa o sol, e a bandeira é chamada de Hinomaru."),
+ FB("🇮🇹","Itália",["México","Irlanda","Hungria"],"Verde, branco e vermelho: as cores são parecidas com as do México, mas o México tem um brasão no meio."),
+ FB("🇺🇸","Estados Unidos",["Reino Unido","Austrália","Chile"],"As 50 estrelas representam os estados, e as 13 listras os primeiros territórios."),
+ FB("🇫🇷","França",["Holanda","Rússia","Luxemburgo"],"A bandeira azul, branca e vermelha é chamada de Tricolor."),
+ FB("🇩🇪","Alemanha",["Bélgica","Uganda","Bolívia"],"Preto, vermelho e dourado, nesta ordem, de cima para baixo."),
+ FB("🇨🇦","Canadá",["Peru","Suíça","Áustria"],"A folha de bordo no centro é símbolo do país."),
+ FB("🇦🇷","Argentina",["Uruguai","Honduras","Finlândia"],"O sol no centro é chamado de Sol de Maio."),
+ FB("🇵🇹","Portugal",["Espanha","Bulgária","Malásia"],"No meio há o escudo e uma esfera armilar, lembrando as grandes navegações."),
+ FB("🇲🇽","México",["Itália","Irã","Madagascar"],"O brasão mostra uma águia sobre um cacto devorando uma serpente."),
+ FB("🇨🇭","Suíça",["Dinamarca","Inglaterra","Tonga"],"A bandeira da Suíça é quadrada, e a do Vaticano também."),
+ FB("🇮🇳","Índia",["Níger","Irã","Costa do Marfim"],"A roda azul no meio é o Ashoka Chakra."),
+ FR("do Japão","🇯🇵",["🇰🇷","🇨🇳","🇹🇭"],"O Japão é chamado de “Terra do Sol Nascente”."),
+ FR("da Inglaterra (Reino Unido)","🇬🇧",["🇺🇸","🇦🇺","🇳🇿"],"A bandeira do Reino Unido é chamada de Union Jack."),
+ FR("do Canadá","🇨🇦",["🇵🇪","🇱🇧","🇦🇹"],"O Canadá é o segundo maior país do mundo em área.")
+]});
+const TABS=[...Object.keys(DATA),"🏆 Ranking"];
+let nome="",fe="🌸",fi=Math.random()*7|0,P=1,nome2="",s2=0,turn=0,lim2=10;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const EM=["🌸","🌼","🌷","🌺","🌻","💮","🐰","🐱","🦋","🐝","⭐","💖","🍓","🐣"];
+const $=s=>document.querySelector(s);
+let tab=0,i=0,score=0,locked=false,qs=[],tLim=10,tLeft=10,tInt=null;
+function best(){try{return JSON.parse(localStorage.getItem("quizBest")||"{}")}catch(e){return{}}}
+function save(k,v){try{const b=best();if(!b[k]||v>b[k]){b[k]=v;localStorage.setItem("quizBest",JSON.stringify(b))}}catch(e){}}
+function shuf(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
+function nav(){$("#nav").innerHTML=TABS.map((t,n)=>`<button class="${n==tab?"on":""}" onclick="go(${n})">${t}</button>`).join("")}
+function go(n){tab=n;i=0;score=0;tLim=10;lim2=10;s2=0;turn=0;clearInterval(tInt);nav();try{playTheme(n)}catch(e){}document.documentElement.style.setProperty("--h",330+n*55);
+  if(n==TABS.length-1)return ranking();
+  qs=shuf(DATA[TABS[n]]).slice(0,P==2?10:8);show()}
+const curLim=()=>P==2&&turn==1?lim2:tLim;
+function startTimer(q){
+  clearInterval(tInt);const L0=curLim();tLeft=L0;const t0=Date.now();
+  const upd=()=>{const left=Math.max(0,L0-(Date.now()-t0)/1000),p=left/L0;
+    const ti=$("#ti"),tt=$("#tt");if(!ti){clearInterval(tInt);return}
+    ti.style.width=p*100+"%";ti.style.background=p>.5?"#43c97b":p>.25?"#ffb300":"#ff4f6d";
+    tt.textContent="⏱️ "+Math.ceil(left)+"s";
+    if(left<=0){clearInterval(tInt);if(!locked)answer(null,q)}};
+  upd();tInt=setInterval(upd,100);
+}
+function show(){
+  locked=false;const q=qs[i];
+  const opts=shuf(q[1].map((t,k)=>({t,ok:k==q[2]})));
+  $("#card").innerHTML=`<div class="top"><span>Pergunta ${i+1}/${qs.length}</span><span>${P==2?fe+" "+esc(nome)+" ⭐"+score+" · "+fe2+" "+esc(nome2)+" ⭐"+s2:fe+" "+esc(nome)+" · ⭐ "+score}</span></div>
+  <div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  ${P==2?`<p class="turn">🎯 Vez de ${esc(turn?nome2:nome)}</p>`:""}<div class="tm"><span id="tt">⏱️</span><div class="tb"><i id="ti"></i></div></div>
+  <p class="q">${q[0]}</p>`+opts.map((o,k)=>`<button class="opt" data-ok="${o.ok}">${o.t}</button>`).join("")+`<div id="fb"></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,q));
+  startTimer(q);
+}
+function answer(b,q){
+  if(locked)return;locked=true;clearInterval(tInt);
+  const ok=b?b.dataset.ok=="true":false;
+  document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.ok=="true")x.classList.add("ok")});
+  if(ok){if(P==2&&turn==1){s2++;lim2=Math.max(3,lim2-.5)}else{score++;tLim=Math.max(3,tLim-.5)}bloom("🌸");burst(innerWidth/2,innerHeight/2,14)}else{if(b)b.classList.add("no");bloom("💗",true)}
+  const last=i==qs.length-1;
+  $("#fb").innerHTML=`<div class="fact">${ok?"🌼 Acertou!":(b?"💗 Quase!":"⏰ O tempo acabou!")} <b>Curiosidade:</b> ${q[3]}</div><div id="bn"></div><button class="btn" id="nx" style="display:none">${last?"Ver resultado":"Próxima"} ➜</button>`;
+  $("#nx").onclick=()=>{if(last)end();else{i++;if(P==2)turn=1-turn;show()}};
+  if(ok)bonus();else minigame();
+}
+const MEMES=[
+["🐸☕","Acertei e nem tomei café","Meu cérebro: 100% flor"],
+["😎","Eu acertando tudo","Meu cérebro: nem sabia que sabia"],
+["🤓☝️","Na verdade...","Eu estava certo!"],
+["🐶🎓","Cachorro que estudou","Cachorro que acertou"],
+["🙀","Acertei sem querer","Fingindo que foi de propósito"],
+["😴🧠","Dormi na aula","Mas o cérebro não dormiu"],
+["🐱💃","Acertando a pergunta","Dancinha da vitória"],
+["🤯","Pensei em 3 respostas","Escolhi a certa pelo cheirinho"],
+["🐌🏆","Devagar e acertando","Esse é o meu ritmo"],
+["🧙‍♂️","Você não vai errar!","Eu: não vou mesmo"],
+["🍕🧠","Minha mente sem pizza","Com pizza: gênio"],
+["👀😏","Todo mundo achando que eu ia errar","Eu: 😏"],
+["🥳🌸","Mais uma flor pro jardim","Eu sou o jardineiro"],
+["🐧🥶","Frio na barriga","Acertei! Agora é calor"],
+["🦊🕵️","Eu investigando a resposta","Caso resolvido!"],
+["🦄✨","Quando o cérebro funciona","Tudo vira purpurina"]];
+const MBG=["linear-gradient(135deg,#7b5cd6,#e0457b)","linear-gradient(135deg,#1fa2ff,#12d8fa)","linear-gradient(135deg,#f7971e,#ffd200)","linear-gradient(135deg,#11998e,#38ef7d)","linear-gradient(135deg,#ee0979,#ff6a00)"];
+let lastMeme=-1;
+MEMES.push(
+["🔥🐶☕🔥","Tá tudo bem","Faltando 1s e eu acertando"],
+["📈🧑‍💼","Acertei a pergunta","STONKS"],
+["😡👉🙀","Você errou!","Mas eu acertei 😼"],
+["🐕","Wow! Muito acerto","Such flor. Very quiz"],
+["😰","A ou B? Difícil escolher","Eu suando... e acertei"]);
+const FM=[
+()=>{const p=[["Errar a pergunta","Acertar de primeira"],["Chutar e torcer","Saber de verdade"],["Esquecer a resposta","Lembrar na hora"]][Math.random()*3|0];
+  return `<div class="fm"><div class="fr" style="background:#ffe0e0"><span class="em">🙅</span>${p[0]}</div><div class="fr" style="background:#dffbe6"><span class="em">😎👍</span>${p[1]}</div><div class="mtag">📌 Formato clássico: “não aprovo / aprovo”</div></div>`},
+()=>{const t=["Chutar a alternativa","Ler a pergunta","Ler com muita calma","Acertar e ganhar flor 🌸"];
+  return `<div class="fm">${t.map((x,k)=>`<div class="fr" style="background:hsl(${50-k*5},100%,${92-k*9}%)"><span class="em" style="font-size:${1.5+k*.45}rem">🧠</span>${x}</div>`).join("")}<div class="mtag">📌 Formato clássico: “crébro expandido”</div></div>`},
+()=>`<div class="fm"><div style="display:flex;justify-content:space-around;text-align:center;padding:14px 8px;font-weight:800;background:#e8f0ff"><div><div style="font-size:2.6rem">🚶‍♂️</div>Eu</div><div><div style="font-size:2.6rem">😍</div>A flor bônus</div><div><div style="font-size:2.6rem">😒</div>A próxima pergunta</div></div><div class="mtag">📌 Formato clássico: “namorado distraído”</div></div>`];
+function memeHTML(){
+  if(Math.random()<.4)return FM[Math.random()*FM.length|0]();
+  let k;do{k=Math.random()*MEMES.length|0}while(k==lastMeme);lastMeme=k;
+  const m=MEMES[k];
+  return `<div class="meme" style="background:${MBG[Math.random()*MBG.length|0]}"><div class="mt">${m[1]}</div><div class="me">${m[0]}</div><div class="mb">${m[2]}</div></div>`;
+}
+function addPts(d){
+  if(P==2&&turn==1)s2=Math.max(0,s2+d);else score=Math.max(0,score+d);
+  const sp=document.querySelector(".top span:last-child");
+  if(sp)sp.textContent=P==2?fe+" "+nome+" ⭐"+score+" · "+fe2+" "+nome2+" ⭐"+s2:fe+" "+nome+" · ⭐ "+score;
+}
+function endGame(win){
+  $("#gr").textContent=win?"🎉 Você venceu o desafio! +1 ponto":"😅 Não foi dessa vez, mas você chegou perto!";
+  if(win){addPts(1);bloom("🎉");burst(innerWidth/2,innerHeight/2,14)}
+  $("#nx").style.display="inline-block";
+}
+function minigame(){
+  $("#bn").innerHTML=`<div class="fact center"><b>💗 Desafio!</b> Errou? Jogue e ganhe 1 ponto de volta!</div><div id="mg"></div><p id="gr" class="center" style="font-weight:800"></p>`;
+  const L=[gRun,gForca,gCaca,gMem,gTopo];let k;do{k=Math.random()*L.length|0}while(k==lastG);lastG=k;L[k]();
+}
+function gRun(){
+  const W=320,H=400;
+  $("#mg").innerHTML=`<div class="center"><p><b>🏃 Corrida do coelhinho!</b> Desvie dos 🚧 e pegue as 🌸. Sobreviva 15 segundos!</p><canvas id="cv" width="${W}" height="${H}" style="width:100%;max-width:${W}px;border-radius:16px;touch-action:none"></canvas><p style="font-size:.85rem;opacity:.8">Deslize para os lados, toque nos cantos ou use as setas ← →</p><button class="btn" id="rgo">▶️ Começar</button></div>`;
+  const cv=$("#cv"),c=cv.getContext("2d");
+  let pl=1,px=1,lives=3,fl=0,T=15,t=0,items=[],sp=.45,flash=0,run=false,done=false,raf,last=0,acc=0,sx=null,sT=.3;
+  const X=(l,p)=>W/2+(l-1)*W*.3*(.3+.7*p);
+  const move=d=>{if(run)pl=Math.max(0,Math.min(2,pl+d))};
+  const kh=e=>{if(e.key=="ArrowLeft"||e.key=="a")move(-1);if(e.key=="ArrowRight"||e.key=="d")move(1);if(run&&e.key.startsWith("Arrow"))e.preventDefault()};
+  document.addEventListener("keydown",kh);
+  cv.onpointerdown=e=>{sx=e.clientX};
+  cv.onpointerup=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;
+    if(Math.abs(dx)>25)move(dx>0?1:-1);else{const r=cv.getBoundingClientRect();move(e.clientX<r.left+r.width/2?-1:1)}};
+  const draw=()=>{
+    c.clearRect(0,0,W,H);c.fillStyle="#7ed957";c.fillRect(0,0,W,H);
+    c.fillStyle="#555";c.beginPath();c.moveTo(X(0,0)-W*.06,0);c.lineTo(X(2,0)+W*.06,0);c.lineTo(X(2,1)+W*.15,H);c.lineTo(X(0,1)-W*.15,H);c.closePath();c.fill();
+    c.strokeStyle="#fff";
+    [.5,1.5].forEach(b=>{for(let k=0;k<8;k++){const p0=((k+acc)%8)/8,p1=p0+.05;
+      c.lineWidth=1+4*p0;c.beginPath();c.moveTo(W/2+(b-1)*W*.3*(.3+.7*p0),p0*H);c.lineTo(W/2+(b-1)*W*.3*(.3+.7*p1),p1*H);c.stroke()}});
+    c.textAlign="center";c.textBaseline="middle";
+    items.forEach(it=>{if(it.h)return;c.font=(16+42*it.p)+"px serif";c.fillText(it.t,X(it.l,it.p),it.p*H)});
+    if(!(flash>0&&Math.floor(flash*10)%2)){c.font="54px serif";c.fillText("🐰",X(px,.88),.88*H)}
+    c.fillStyle="rgba(0,0,0,.45)";c.fillRect(0,0,W,34);c.fillStyle="#fff";c.font="18px sans-serif";
+    c.textAlign="left";c.fillText("❤️".repeat(lives),8,17);c.textAlign="center";c.fillText("🌸 "+fl,W/2,17);c.textAlign="right";c.fillText("⏱️ "+Math.max(0,Math.ceil(T-t))+"s",W-8,17);
+  };
+  const stop=win=>{if(done)return;done=true;run=false;cancelAnimationFrame(raf);document.removeEventListener("keydown",kh);draw();endGame(win)};
+  const loop=ts=>{
+    if(!document.body.contains(cv)){document.removeEventListener("keydown",kh);return}
+    const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+    t+=dt;sp=.45+t*.03;acc+=dt*sp*4;flash=Math.max(0,flash-dt);px+=(pl-px)*Math.min(1,dt*14);
+    sT-=dt;
+    if(sT<=0){sT=.8-Math.min(.3,t*.02);const l=Math.random()*3|0;items.push({l,p:0,t:Math.random()<.65?"🚧":"🌸",h:false});
+      if(Math.random()<.25)items.push({l:(l+1+(Math.random()*2|0))%3,p:0,t:"🌸",h:false})}
+    items.forEach(it=>{it.p+=sp*dt;
+      if(!it.h&&it.p>.82&&it.p<.95&&it.l==pl&&Math.abs(px-pl)<.5){it.h=true;if(it.t=="🌸")fl++;else{lives--;flash=1}}});
+    items=items.filter(it=>it.p<1.1);
+    if(lives<=0)return stop(false);
+    if(t>=T)return stop(true);
+    draw();raf=requestAnimationFrame(loop);
+  };
+  draw();
+  $("#rgo").onclick=()=>{run=true;$("#rgo").style.display="none";last=performance.now();raf=requestAnimationFrame(loop)};
+}
+let lastG=-1;
+function gTopo(){
+  let hits=0,t=15,on=-1,done=false;const G=8;
+  $("#mg").innerHTML=`<div class="center"><p><b>🌷 Pega-flor:</b> toque nas flores que aparecem! Acerte ${G} em 15 segundos.</p><p id="tp" style="font-weight:800"></p></div><div class="mg" id="tg" style="grid-template-columns:repeat(3,1fr)">${Array.from({length:9},()=>`<button class="mem">🕳️</button>`).join("")}</div>`;
+  const cells=[...document.querySelectorAll("#tg .mem")];
+  const info=()=>{const e=$("#tp");if(e)e.textContent=`🌸 ${hits}/${G} · ⏱️ ${t}s`};
+  const pop=()=>{if(done)return;cells.forEach(c=>c.textContent="🕳️");on=Math.random()*9|0;cells[on].textContent="🌸"};
+  let pm,tm;
+  const fin=w=>{done=true;clearInterval(pm);clearInterval(tm);endGame(w)};
+  cells.forEach((c,k)=>c.onclick=()=>{if(done||k!=on)return;hits++;on=-1;c.textContent="💥";info();if(hits>=G)fin(true);else setTimeout(pop,150)});
+  pm=setInterval(()=>{if(!document.body.contains(cells[0])){clearInterval(pm);clearInterval(tm);return}pop()},900);
+  tm=setInterval(()=>{t--;info();if(t<=0)fin(hits>=G)},1000);
+  info();pop();
+}
+function gForca(){
+  const W=["FLORESTA","BORBOLETA","JARDIM","VIOLAO","FUTEBOL","BIBLIOTECA","PLANETA","GIRASSOL","CHOCOLATE","MUSICA","ABELHA","TECLADO","ESCOLA","CAMPEAO"];
+  const w=W[Math.random()*W.length|0],used=[];let err=0,done=false;
+  const draw=()=>{
+    const won=[...w].every(c=>used.includes(c)),lost=err>=6,off=won||lost;
+    $("#mg").innerHTML=`<div class="center"><p><b>🔤 Forca:</b> adivinhe a palavra!</p><div style="font-size:1.5rem;letter-spacing:5px;font-weight:800">${[...w].map(c=>used.includes(c)||lost?c:"_").join(" ")}</div><p>${"❤️".repeat(6-err)}${"🖤".repeat(err)}</p><div class="chips">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>`<button class="chip" data-c="${c}"${used.includes(c)||off?" disabled":""}>${c}</button>`).join("")}</div></div>`;
+    document.querySelectorAll("#mg .chip").forEach(b=>b.onclick=()=>{const c=b.dataset.c;used.push(c);if(!w.includes(c))err++;draw()});
+    if(off&&!done){done=true;endGame(won)}
+  };
+  draw();
+}
+function gCaca(){
+  const N=7,g=Array.from({length:N},()=>Array(N).fill("")),placed=[];
+  shuf(["FLOR","ROSA","ABELHA","SOL","MAR","LUA","BOLA","LIVRO","NOTA","JOGO","CASA","GATO"]).slice(0,3).forEach(w=>{
+    for(let t=0;t<200;t++){const v=Math.random()<.5,r=Math.random()*N|0,c=Math.random()*N|0;
+      const cs=[...w].map((_,k)=>v?[r+k,c]:[r,c+k]);
+      if(cs.every(([y,x],k)=>y<N&&x<N&&(g[y][x]==""||g[y][x]==w[k]))){cs.forEach(([y,x],k)=>g[y][x]=w[k]);placed.push(w);return}}});
+  const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!g[y][x])g[y][x]=A[Math.random()*26|0];
+  const found=[],hl=new Set();let first=null,done=false;
+  const draw=()=>{
+    $("#mg").innerHTML=`<div class="center"><p><b>🔍 Caça-palavras:</b> toque na primeira e na última letra de cada palavra (em linha reta).</p><p>Procure: ${placed.map(w=>found.includes(w)?"<s>"+w+"</s>":w).join(" · ")}</p></div><div class="mg" style="grid-template-columns:repeat(${N},1fr)">${g.map((row,y)=>row.map((c,x)=>`<button class="cell${hl.has(y+","+x)?" f":first&&first[0]==y&&first[1]==x?" s":""}" data-y="${y}" data-x="${x}">${c}</button>`).join("")).join("")}</div><p class="center"><button class="chip" id="give">Desistir</button></p>`;
+    document.querySelectorAll(".cell").forEach(b=>b.onclick=()=>{
+      if(done)return;const y=+b.dataset.y,x=+b.dataset.x;
+      if(!first){first=[y,x];draw();return}
+      const [y1,x1]=first;first=null;
+      if(y1==y||x1==x){
+        const cs=[];const dy=Math.sign(y-y1),dx=Math.sign(x-x1);let cy=y1,cx=x1;
+        for(;;){cs.push([cy,cx]);if(cy==y&&cx==x)break;cy+=dy;cx+=dx}
+        const s=cs.map(([a,b2])=>g[a][b2]).join(""),r=[...s].reverse().join(""),w=placed.find(p=>p==s||p==r);
+        if(w&&!found.includes(w)){found.push(w);cs.forEach(([a,b2])=>hl.add(a+","+b2))}
+      }
+      draw();
+      if(found.length==placed.length&&!done){done=true;endGame(true)}
+    });
+    $("#give").onclick=()=>{if(!done){done=true;endGame(false)}};
+  };
+  draw();
+}
+function gMem(){
+  const E=shuf(["🌸","🌻","🌹","🌷","🐝","🦋","🍓","🐰"]).slice(0,6),cards=shuf([...E,...E]);
+  let open=[],done=[],tries=0,lock=false,fin=false;
+  const draw=()=>{
+    $("#mg").innerHTML=`<div class="center"><p><b>🧠 Jogo da memória:</b> encontre todos os pares em até 12 tentativas.</p><p>Tentativas: ${tries}/12</p></div><div class="mg" style="grid-template-columns:repeat(4,1fr)">${cards.map((c,k)=>{const up=open.includes(k)||done.includes(k);return `<button class="mem${up?" up":""}" data-k="${k}">${up?c:"❓"}</button>`}).join("")}</div>`;
+    document.querySelectorAll(".mem").forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k;if(lock||fin||open.includes(k)||done.includes(k))return;
+      open.push(k);
+      if(open.length<2){draw();return}
+      tries++;const [a,c]=open;
+      const check=()=>{if(done.length==12){fin=true;draw();endGame(true)}else if(tries>=12){fin=true;draw();endGame(false)}else draw()};
+      if(cards[a]==cards[c]){done.push(a,c);open=[];check()}
+      else{lock=true;draw();setTimeout(()=>{open=[];lock=false;check()},750)}
+    });
+  };
+  draw();
+}
+function bonus(){
+  const two=P==2&&turn==1;
+  const add=d=>{if(two)s2=Math.max(0,s2+d);else score=Math.max(0,score+d)};
+  const O=shuf([
+    {t:"⏩ Tempo mais veloz! A próxima pergunta terá 1s a menos",e:"⏩",f:()=>{if(two)lim2=Math.max(3,lim2-1);else tLim=Math.max(3,tLim-1)}},
+    {t:"💔 Ops! Você perdeu 1 ponto",e:"💔",f:()=>add(-1)},
+    {t:"🌟 Uau! Você ganhou +2 pontos!",e:"🌟",f:()=>add(2)}]);
+  const F=shuf(["🌸","🌼","🌷","🌺","🌻"]).slice(0,3);
+  $("#bn").innerHTML=memeHTML()+`<div class="fact center"><b>🎁 Flor bônus!</b> Escolha uma florzinha misteriosa:</div><div class="chips">`+F.map((x,k)=>`<button class="chip bz" data-k="${k}">${x}</button>`).join("")+`</div><p id="br" class="center" style="font-weight:800"></p>`;
+  document.querySelectorAll(".bz").forEach(b=>b.onclick=()=>{
+    const o=O[+b.dataset.k];o.f();
+    document.querySelectorAll(".bz").forEach((x,k)=>{x.disabled=true;x.textContent=O[k].e});
+    $("#br").textContent=o.t;
+    bloom(o.e,o.e=="💔");if(o.e!="💔")burst(innerWidth/2,innerHeight/2,12);
+    const sp=document.querySelector(".top span:last-child");
+    if(sp)sp.textContent=P==2?fe+" "+nome+" ⭐"+score+" · "+fe2+" "+nome2+" ⭐"+s2:fe+" "+nome+" · ⭐ "+score;
+    $("#nx").style.display="inline-block";
+  });
+}
+function end2(){
+  const k=TABS[tab],tie=score==s2;
+  const txt=`${nome} ${score} x ${s2} ${nome2} no Jardim do Saber (${k})! 🌸 Quem vence você?`;
+  $("#card").innerHTML=`<div class="center"><div class="big">${tie?"🤝":"🏆"}</div><h2>${tie?"Empate!":esc(score>s2?nome:nome2)+" venceu!"}</h2><p>${esc(nome)}: ${score} ⭐ · ${esc(nome2)}: ${s2} ⭐</p><button class="btn" onclick="go(${tab})">Jogar de novo</button><button class="btn" id="sh">Compartilhar 💌</button><p id="shm"></p></div>`;
+  burst(innerWidth/2,innerHeight/3,26);
+  $("#sh").onclick=async()=>{try{if(navigator.share){await navigator.share({text:txt,url:location.href});return}}catch(e){}try{await navigator.clipboard.writeText(txt+" "+location.href);$("#shm").textContent="Texto copiado! Cole nas suas redes 💖"}catch(e){$("#shm").textContent=txt}};
+}
+function end(){if(P==2)return end2();
+  const k=TABS[tab];save(k,score);
+  const msg=score==qs.length?"Perfeito! Você é um gênio! 🌻":score>=qs.length/2?"Muito bem! 🌷":"Continue tentando, você vai longe! 🐣";
+  const txt=`Sou ${nome} e fiz ${score}/${qs.length} em ${k} no Jardim do Saber! 🌸 Consegue me superar?`;
+  $("#card").innerHTML=`<div class="center"><div class="big">${score==qs.length?"🏆":"🌷"}</div><h2>${esc(nome)}, você acertou ${score} de ${qs.length}!</h2><p>${msg}</p>
+  <button class="btn" onclick="go(${tab})">Jogar de novo</button><button class="btn" id="sh">Compartilhar 💌</button><p id="shm"></p></div>`;
+  burst(innerWidth/2,innerHeight/3,24);
+  $("#sh").onclick=async()=>{
+    try{if(navigator.share){await navigator.share({text:txt,url:location.href});return}}catch(e){}
+    try{await navigator.clipboard.writeText(txt+" "+location.href);$("#shm").textContent="Texto copiado! Cole nas suas redes 💖"}catch(e){$("#shm").textContent=txt}};
+}
+function ranking(){
+  const b=best();
+  $("#card").innerHTML=`<h2 class="center">🏆 Recordes de ${esc(nome)}</h2><table><tr><th>Assunto</th><th>Melhor pontuação</th></tr>`+
+  Object.keys(DATA).map(k=>`<tr><td>${k}</td><td>${b[k]!=null?b[k]+" ⭐ de "+Math.min(8,DATA[k].length):"—"}</td></tr>`).join("")+`</table>
+  <p class="center" style="opacity:.7;font-size:.9rem">Os recordes ficam salvos neste aparelho.</p><p class="center"><button class="btn" onclick="welcome()">Trocar nome</button></p>`;
+}
+function spawn(x,y,cls,dx,dy){
+  const e=document.createElement("div");e.className="fl "+cls;e.textContent=EM[Math.random()*EM.length|0];
+  e.style.left=x+"px";e.style.top=y+"px";e.style.fontSize=(18+Math.random()*26)+"px";
+  if(dx!=null){e.style.setProperty("--dx",dx+"px");e.style.setProperty("--dy",dy+"px");e.style.setProperty("--r",(Math.random()*360-180)+"deg")}
+  document.body.appendChild(e);setTimeout(()=>e.remove(),(cls=="pop"?900:14000));
+}
+function burst(x,y,n=7){for(let k=0;k<n;k++){const a=Math.random()*6.28,d=60+Math.random()*120;spawn(x,y,"pop",Math.cos(a)*d,Math.sin(a)*d)}}
+function bloom(em,beat){const e=document.createElement("div");e.className="bloom"+(beat?" beat":"");e.textContent=em;document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}
+document.addEventListener("pointerdown",e=>burst(e.clientX,e.clientY));
+setInterval(()=>{const e=document.createElement("div");e.className="fl amb";e.textContent=EM[Math.random()*EM.length|0];
+  e.style.left=Math.random()*100+"vw";e.style.top="100vh";e.style.fontSize=(16+Math.random()*22)+"px";e.style.animationDuration=(9+Math.random()*7)+"s";
+  document.body.appendChild(e);setTimeout(()=>e.remove(),17000)},900);
+/* Música gerada no navegador: uma melodia diferente para cada assunto */
+const THEMES=[
+{b:132,r:60,s:[0,2,4,7,9],w:"triangle"},
+{b:96,r:62,s:[0,2,4,5,7,9,11],w:"sine"},
+{b:72,r:57,s:[0,3,5,7,10],w:"sine"},
+{b:108,r:55,s:[0,2,4,5,7,9,10],w:"triangle"},
+{b:100,r:65,s:[0,2,4,6,7,9,11],w:"sine"},
+{b:124,r:64,s:[0,2,4,7,9],w:"square"},
+{b:84,r:62,s:[0,2,3,5,7,9,10],w:"triangle"},
+{b:90,r:64,s:[0,2,3,5,7,8,11],w:"sine"},
+{b:140,r:57,s:[0,3,5,7,10],w:"square"},
+{b:96,r:60,s:[0,2,4,5,7,9,11],w:"triangle"},
+{b:116,r:62,s:[0,2,4,7,9],w:"square"},
+{b:122,r:61,s:[0,2,4,6,7,9,11],w:"triangle"},
+{b:128,r:59,s:[0,3,5,7,10],w:"square"},
+{b:112,r:60,s:[0,2,4,7,9],w:"triangle"},
+{b:80,r:60,s:[0,2,4,7,9],w:"sine"}];
+let ac,mg,timer,muted=false,cur=0,step=0,deg=2,playing=false;
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function note(m,t,d,w,v){const o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.value=mtof(m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)}
+let nb;function noise(t,d,v,hp){if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const a=nb.getChannelData(0);for(let k=0;k<a.length;k++)a[k]=Math.random()*2-1}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;f.type="highpass";f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(mg);s.start(t);s.stop(t+d)}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.2)}
+function tick(){
+  const T=THEMES[cur],L=T.s.length,dur=30/(T.b*1.3),t=ac.currentTime+.05;
+  deg=Math.max(0,Math.min(L*2-1,deg+[-2,-1,0,1,2][Math.random()*5|0]));
+  const m=T.r+12*Math.floor(deg/L)+T.s[deg%L];
+  const vol=T.w=="square"?.1:.3;
+  if(Math.random()<.92)note(m,t,dur*1.9,T.w,vol);
+  if(step%2==0)note(T.r-12+T.s[[0,2,1,3][(step>>3)%4]%L],t,dur*1.8,"sine",.4);
+  if(step%2==0&&Math.random()<.5)note(m+12,t,dur*.9,"triangle",.12);
+  if(step%4==0)kick(t);if(step%4==2)noise(t,.12,.25,1500);if(step%2==1)noise(t,.04,.12,7000);
+  step++;timer=setTimeout(tick,dur*1000);
+}
+function playTheme(n){
+  n=Math.min(n,THEMES.length-1);
+  if(n===cur&&playing)return;
+  cur=n;step=0;deg=2;clearTimeout(timer);playing=false;
+  if(!ac||muted)return;
+  playing=true;tick();
+}
+function startMusic(){
+  if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=1.6;const cp=ac.createDynamicsCompressor();mg.connect(cp);cp.connect(ac.destination)}
+  ac.resume();playTheme(cur);
+}
+$("#mu").onclick=()=>{
+  try{
+    if(!ac){muted=false;startMusic();$("#mu").textContent="🔊";return}
+    muted=!muted;$("#mu").textContent=muted?"🔇":"🔊";
+    if(muted){clearTimeout(timer);playing=false}else{playTheme(cur)}
+  }catch(e){}
+};
+const FL=[
+{e:"🌸",n:"Cerejeira",p:5,w:32,h:46,c1:"#fff",c2:"#ff8fbf",m1:"#fff3a0",m:"#ffb300",t:"#5a3b00"},
+{e:"🌻",n:"Girassol",p:16,w:13,h:44,c1:"#fff3a0",c2:"#ffb300",m1:"#a8703a",m:"#5a3716",t:"#fff"},
+{e:"🌹",n:"Rosa",p:10,w:28,h:42,c1:"#ff9aa9",c2:"#d9143f",m1:"#e0284f",m:"#8f0c2a",t:"#fff"},
+{e:"🌷",n:"Tulipa",p:6,w:28,h:46,c1:"#ffd1f0",c2:"#ff4fb0",m1:"#fff3a0",m:"#ffb300",t:"#5a3b00"},
+{e:"🌼",n:"Margarida",p:14,w:12,h:44,c1:"#fff",c2:"#dcdcff",m1:"#fff3a0",m:"#ffb300",t:"#5a3b00"},
+{e:"🌺",n:"Hibisco",p:5,w:34,h:46,c1:"#ffb27a",c2:"#ff3d3d",m1:"#fff3a0",m:"#ffb300",t:"#5a3b00"},
+{e:"💜",n:"Lavanda",p:8,w:20,h:44,c1:"#e6d6ff",c2:"#8f6bff",m1:"#fff",m:"#e6d6ff",t:"#3b2a6b"}];
+let fj=(fi+3)%7,fe2="🌼";
+const BOYS=new Set("joao pedro lucas gabriel miguel arthur artur heitor theo davi bernardo rafael gustavo felipe matheus mateus guilherme enzo nicolas samuel henrique vitor victor daniel bruno carlos jose paulo marcos rodrigo leonardo eduardo andre thiago tiago caio diego fernando luiz luis luan ryan benicio murilo otavio igor kaua kaue yuri ian noah lorenzo joaquim antonio francisco ricardo fabio renato alex leo anthony emanuel gael bento benjamin breno erick erik jonas jorge marcelo roberto sergio vinicius wesley cristiano neymar messi pele ronaldo michael david john mark peter paul tom jack harry james william adam max luca matias marcio alan alisson allan junior pablo thales renan reinaldo ruan tales".split(" "));
+const GIRLS=new Set("maria ana julia livia luiza laura beatriz isabela isabella sophia sofia alice helena valentina manuela giovanna lara lorena heloisa cecilia clara rafaela mariana camila amanda bianca carolina leticia larissa fernanda gabriela joana rita sara sarah eloa luna nina aline simone marta flavia".split(" "));
+function isBoy(n){
+  const w=String(n).replace("⚽","").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/\s+/)[0]||"";
+  if(!w)return false;if(BOYS.has(w))return true;if(GIRLS.has(w))return false;
+  return /o$/.test(w)||/(son|ton|ander|ael|iel)$/.test(w);
+}
+const withBall=n=>n;
+function welcome(){
+  $("#nav").innerHTML="";
+  let n1="",n2="";try{n1=localStorage.getItem("quizNome")||""}catch(e){}
+  $("#card").innerHTML=`<div class="center"><div class="big">🌷</div><h2>Bem-vindo(a) ao Jardim do Saber!</h2><div class="chips" id="modes"></div><p id="hint"></p><p style="font-size:.9rem;opacity:.85">⏱️ Você terá 10 segundos por pergunta, e a cada acerto o tempo diminui! Cada acerto também libera uma flor bônus 🎁 e cada erro vira um desafio 🎮</p><div class="duo" id="duo"></div><button class="btn" id="st">Começar 🌸</button></div>`;
+  const bl={};
+  const paint=k=>{const x=k==1?fi:fj,f=FL[x],ball=isBoy($("#nm"+k).value),fc=$("#fc"+k),ip=$("#nm"+k);bl[k]=ball;fc.classList.toggle("ball",ball);
+    if(ball){$("#pet"+k).innerHTML="";fc.style.background="";ip.style.color="";$("#ch"+k).innerHTML='<span style="font-weight:800">⚽ Craque! A bola é a sua flor</span>';return}
+    $("#pet"+k).innerHTML=Array.from({length:f.p},(_,j)=>`<i class="petal" style="--a:${360/f.p*j}deg;width:${f.w}%;height:${f.h}%;filter:none;background:radial-gradient(ellipse at 50% 25%,${f.c1},${f.c2})"></i>`).join("");
+    $("#fc"+k).style.background=`radial-gradient(circle at 40% 35%,${f.m1},${f.m})`;$("#nm"+k).style.color=f.t;
+    $("#ch"+k).innerHTML=FL.map((y,j)=>`<button class="chip${j==x?" on":""}" data-j="${j}">${P==2?y.e:y.e+" "+y.n}</button>`).join("");
+    document.querySelectorAll("#ch"+k+" .chip").forEach(b=>b.onclick=()=>{if(k==1)fi=+b.dataset.j;else fj=+b.dataset.j;paint(k);burst(innerWidth/2,innerHeight/3,8)})};
+  const start=()=>{try{startMusic()}catch(e){}
+    const a=$("#nm1"),b=$("#nm2");
+    nome=withBall(a.value.trim()||(P==2?"Jogador 1":"Visitante"));nome2=P==2?withBall((b&&b.value.trim())||"Jogador 2"):"";
+    fe=isBoy(nome)?"⚽":FL[fi].e;fe2=isBoy(nome2)?"⚽":FL[fj].e;
+    try{localStorage.setItem("quizNome",nome.replace(" ⚽",""))}catch(e){}
+    burst(innerWidth/2,innerHeight/3,20);go(0)};
+  const draw=()=>{
+    const a=$("#nm1"),b=$("#nm2");if(a)n1=a.value;if(b)n2=b.value;
+    $("#modes").innerHTML=[1,2].map(m=>`<button class="chip${P==m?" on":""}" data-m="${m}">${m==1?"👤 1 jogador":"👥 2 jogadores"}</button>`).join("");
+    $("#hint").textContent=P==2?"Cada jogador escolhe sua flor e escreve o nome no miolo 🌼":"Escolha uma flor e escreva seu nome no miolo 🌼";
+    const ps=P==2?[1,2]:[1];
+    $("#duo").innerHTML=ps.map(k=>`<div class="pl"><label style="font-weight:800" for="nb${k}">✏️ ${P==2?"Nome do jogador "+k:"Escreva seu nome"}</label><br><input id="nb${k}" class="nmb" maxlength="20" autocomplete="off" placeholder="Digite o nome aqui"><div class="flower"><div class="pet" id="pet${k}"></div><div class="fc" id="fc${k}"><input id="nm${k}" maxlength="20" autocomplete="off"></div></div><div class="chips" id="ch${k}"></div></div>`).join("");
+    ps.forEach(k=>{const inp=$("#nm"+k);inp.value=k==1?n1:n2;inp.placeholder=P==2?"Jogador "+k:"Seu nome";inp.onkeydown=e=>{if(e.key=="Enter")start()};
+      const nb=$("#nb"+k);nb.value=inp.value;const chk=()=>{if(isBoy(inp.value)!=bl[k])paint(k)};nb.oninput=()=>{inp.value=nb.value;chk()};inp.oninput=()=>{nb.value=inp.value;chk()};nb.onkeydown=inp.onkeydown;paint(k)});
+    document.querySelectorAll("#modes .chip").forEach(c=>c.onclick=()=>{P=+c.dataset.m;draw()});
+  };
+  $("#st").onclick=start;
+  draw();
+}
+function welcomeOld(){
+  $("#nav").innerHTML="";
+  let saved="";try{saved=localStorage.getItem("quizNome")||""}catch(e){}
+  $("#card").innerHTML=`<div class="center"><div class="big">🌷</div><h2>Bem-vindo(a) ao Jardim do Saber!</h2><p>Escolha uma flor e escreva seu nome no miolo 🌼</p><p style="font-size:.9rem;opacity:.85">⏱️ Você terá 10 segundos por pergunta, e a cada acerto o tempo diminui! Cada acerto também libera uma flor bônus 🎁</p><div class="flower"><div class="pet" id="pet"></div><div class="fc"><input id="nm" maxlength="20" placeholder="Seu nome" autocomplete="off"></div></div><div id="chips" class="chips"></div><div class="chips" id="modes"></div><input id="nm2" maxlength="20" placeholder="Nome do jogador 2" autocomplete="off" style="display:none"><br><button class="btn" id="st">Começar 🌸</button></div>`;
+  const inp=$("#nm");inp.value=saved;
+  const FL=[
+  {e:"🌸",n:"Cerejeira",p:5,w:32,h:46,c1:"#fff",c2:"#ff8fbf",m1:"#fff3a0",m:"#ffb300",t:"#5a3b00"},
+  {e:"🌻",n:"Girassol",p:16,w:13,h:44,c1:"#fff3a0",c2:"#ffb300",m1:"#a8703a",m:"#5a3716",t:"#fff"},
+  {e:"🌹",n:"Rosa",p:10,w:28,h:42,c1:"#ff9aa9",c2:"#d9143f",m1:"#e0284f",m:"#8f0c2a",t:"#fff"},
+  {e:"🌷",n:"Tulipa",p:6,w:28,h:46,c1:"#ffd1f0",c2:"#ff4fb0",m1:"#fff3a0",m:"#ffb300",t:"#5a3b00"},
+  {e:"🌼",n:"Margarida",p:14,w:12,h:44,c1:"#fff",c2:"#dcdcff",m1:"#fff3a0",m:"#ffb300",t:"#5a3b00"},
+  {e:"🌺",n:"Hibisco",p:5,w:34,h:46,c1:"#ffb27a",c2:"#ff3d3d",m1:"#fff3a0",m:"#ffb300",t:"#5a3b00"},
+  {e:"💜",n:"Lavanda",p:8,w:20,h:44,c1:"#e6d6ff",c2:"#8f6bff",m1:"#fff",m:"#e6d6ff",t:"#3b2a6b"}];
+  const drawF=()=>{const f=FL[fi];fe=f.e;
+    $("#pet").innerHTML=Array.from({length:f.p},(_,k)=>`<i class="petal" style="--a:${360/f.p*k}deg;width:${f.w}%;height:${f.h}%;filter:none;background:radial-gradient(ellipse at 50% 25%,${f.c1},${f.c2})"></i>`).join("");
+    document.querySelector(".fc").style.background=`radial-gradient(circle at 40% 35%,${f.m1},${f.m})`;inp.style.color=f.t;
+    $("#chips").innerHTML=FL.map((x,k)=>`<button class="chip${k==fi?" on":""}" data-k="${k}">${x.e} ${x.n}</button>`).join("");
+    document.querySelectorAll("#chips .chip").forEach(b=>b.onclick=()=>{fi=+b.dataset.k;drawF();burst(innerWidth/2,innerHeight/3,8)});};
+  drawF();
+  const drawM=()=>{$("#modes").innerHTML=[1,2].map(m=>`<button class="chip${P==m?" on":""}" data-m="${m}">${m==1?"👤 1 jogador":"👥 2 jogadores"}</button>`).join("");
+    $("#nm2").style.display=P==2?"inline-block":"none";inp.placeholder=P==2?"Jogador 1":"Seu nome";
+    document.querySelectorAll("#modes .chip").forEach(b=>b.onclick=()=>{P=+b.dataset.m;drawM()})};
+  drawM();
+  const start=()=>{try{startMusic()}catch(e){}nome=inp.value.trim()||(P==2?"Jogador 1":"Visitante");nome2=P==2?($("#nm2").value.trim()||"Jogador 2"):"";try{localStorage.setItem("quizNome",nome)}catch(e){}burst(innerWidth/2,innerHeight/3,20);go(0)};
+  $("#st").onclick=start;inp.onkeydown=e=>{if(e.key=="Enter")start()};
+}
+welcome();
+</script>
+</body>
+</html>
